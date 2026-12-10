@@ -21,7 +21,7 @@ Personal portfolio. A single-page résumé with a project archive, built with Re
 
 ## Overview
 
-A two-column portfolio: the name, role, nav and contact stay pinned on the left while About, Experience, Projects and Education scroll on the right. Every section is rendered from one data file, so updating the site means editing [`src/data/profile.ts`](src/data/profile.ts), not the components.
+A two-column portfolio: the name, role, nav and contact stay pinned on the left while About, Experience, Projects and Education scroll on the right, ending with a short contact line. Every section is rendered from one data file, so updating the site means editing [`src/data/profile.ts`](src/data/profile.ts), not the components.
 
 - **One source of content.** Profile, skills, projects, jobs, schools and contact links are typed objects in `profile.ts`.
 - **Two pages, static output.** `/` is the portfolio, `/archive/` lists every project in a table. No server rewrites needed.
@@ -34,8 +34,8 @@ A two-column portfolio: the name, role, nav and contact stay pinned on the left 
 
 | Layer      | Tools                                                    |
 | ---------- | -------------------------------------------------------- |
-| UI         | React 19, [@bzync/rui](https://www.npmjs.com/package/@bzync/rui), Framer Motion |
-| Styling    | Tailwind CSS 4, Inter, system monospace                  |
+| UI         | React 19, [@bzync/rui](https://www.npmjs.com/package/@bzync/rui)               |
+| Styling    | Tailwind CSS 4, Inter (self-hosted), system monospace    |
 | Language   | TypeScript 7                                             |
 | Build      | Vite 8 (multi-page build)                                |
 | Lint       | Oxlint                                                   |
@@ -68,8 +68,10 @@ Open http://localhost:5173. The archive page is at http://localhost:5173/archive
 .
 ├── index.html              # Portfolio entry (/)
 ├── archive/index.html      # Archive entry (/archive/)
+├── design/                 # Source artwork (not deployed)
 ├── public/
 │   ├── favicon*.svg        # RR mark, light and dark
+│   ├── og.png              # Link preview image (1200×630)
 │   └── projects/           # Project screenshots (16:10, .webp)
 └── src/
     ├── data/profile.ts     # All site content: edit this

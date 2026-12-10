@@ -14,8 +14,8 @@ export default function App() {
         <main id="content" tabIndex={-1} className="pt-20 outline-none lg:w-[50%] lg:py-24">
           <About />
           <Experience />
-          <Education />
           <Projects />
+          <Education />
           <Colophon />
         </main>
       </div>

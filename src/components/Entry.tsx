@@ -8,8 +8,7 @@ import type { ReactNode } from 'react'
 export function Entry({ when, title, subtitle, href, children }: { when: string; title: string; subtitle?: string | undefined; href?: string | undefined; children: ReactNode }) {
   return (
     <li className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 pb-1 transition-opacity motion-reduce:transition-none sm:grid-cols-[8rem_minmax(0,1fr)] lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
-      <span aria-hidden="true"
-        className="absolute -inset-x-4 -inset-y-4 -z-10 rounded-md transition-colors motion-reduce:transition-none max-lg:hidden lg:-inset-x-6 lg:group-hover:bg-[#e1e4ea]/70 lg:dark:group-hover:bg-white/[0.04]" />
+      <HoverPanel />
       <p className="tnum mt-1 font-mono text-[12px] leading-4 font-semibold tracking-wide whitespace-nowrap text-muted-foreground uppercase">{when}</p>
       <div>
         <h3 className="text-[16px] leading-snug font-medium tracking-normal">
@@ -26,6 +25,14 @@ export function Entry({ when, title, subtitle, href, children }: { when: string;
         {children}
       </div>
     </li>
+  )
+}
+
+/** The tinted panel a list row lifts onto when hovered (large screens only). Put it inside a `group` row. */
+export function HoverPanel() {
+  return (
+    <span aria-hidden="true"
+      className="absolute -inset-x-4 -inset-y-4 -z-10 rounded-md transition-colors motion-reduce:transition-none max-lg:hidden lg:-inset-x-6 lg:group-hover:bg-border/70 lg:dark:group-hover:bg-white/[0.04]" />
   )
 }
 

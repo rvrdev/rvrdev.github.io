@@ -45,7 +45,6 @@ export interface Job {
 
 export interface ContactItem {
   label: string
-  value: string
   href: string
 }
 
@@ -66,7 +65,6 @@ export interface Profile {
   availability: string
   /** Optional: path or URL to your résumé PDF (put the file in /public). Leave empty to hide the link. */
   resumeUrl?: string
-  focus: string
   bio: string[]
   skills: Record<string, string[]>
   projects: Project[]
@@ -85,7 +83,6 @@ export const profile: Profile = {
   location: 'Philippines',
   timeZone: 'Asia/Manila',
   availability: 'Open to freelance and full-time roles',
-  focus: 'School systems, internal tools and APIs',
   bio: [
     "I'm a developer who builds websites and mobile apps. I like clean, simple code, and I want my apps to be fast, even on cheap phones and slow internet.",
     'I use Laravel and React for websites, Flutter and React Native for mobile apps, and MySQL or PostgreSQL for databases. I write tests to make sure things work, and I keep my code easy to read so it is easy to fix and update later.',
@@ -182,8 +179,8 @@ export const profile: Profile = {
   contact: {
     line: 'Have a project, a role or a question? Email is the fastest way to reach me. I reply within two working days.',
     items: [
-      { label: 'Email', value: 'rayanreynaldo@bzync.com', href: 'mailto:rayanreynaldo@bzync.com' },
-      { label: 'Github', value: 'github.com/rvrdev', href: 'https://github.com/rvrdev' },
+      { label: 'Email', href: 'mailto:rayanreynaldo@bzync.com' },
+      { label: 'Github', href: 'https://github.com/rvrdev' },
     ],
   },
 }

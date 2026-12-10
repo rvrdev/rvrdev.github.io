@@ -24,8 +24,8 @@ export function Shell({ children }: { children: ReactNode }) {
         accent: cobalt,
         neutral,
         fonts: {
-          sans: 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif',
-          display: 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif',
+          sans: '"Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif',
+          display: '"Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif',
           mono: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
         },
       }}

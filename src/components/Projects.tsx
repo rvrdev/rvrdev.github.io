@@ -1,6 +1,6 @@
 import { Link } from '@bzync/rui'
 import { profile } from '../data/profile'
-import { Highlights, StackLine } from './Entry'
+import { Highlights, HoverPanel, StackLine } from './Entry'
 import { Section } from './Section'
 import { SystemThumb } from './SystemThumb'
 
@@ -14,8 +14,7 @@ export function Projects() {
           return (
             <li key={p.title}
               className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-4 pb-1 transition-opacity motion-reduce:transition-none sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6 lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
-              <span aria-hidden="true"
-                className="absolute -inset-x-4 -inset-y-4 -z-10 rounded-md transition-colors motion-reduce:transition-none max-lg:hidden lg:-inset-x-6 lg:group-hover:bg-[#e1e4ea]/70 lg:dark:group-hover:bg-white/[0.04]" />
+              <HoverPanel />
 
               <div className="order-2 sm:order-1 sm:pt-1">
                 {p.image ? (

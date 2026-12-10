@@ -6,8 +6,6 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 // Two pages: the portfolio (/) and the project archive (/archive/). Plain static output, no server rewrites needed.
 export default defineConfig({
-  // Served from https://rvrdev.github.io/rvrdev/ on GitHub Pages.
-  base: '/rvrdev/',
   plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {

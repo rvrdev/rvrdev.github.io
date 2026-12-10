@@ -45,13 +45,13 @@ A two-column portfolio: the name, role, nav and contact stay pinned on the left 
 Requires **Node.js 20.19+ or 22.12+** and npm.
 
 ```bash
-git clone https://github.com/rvrdev/rvrdev.git
-cd rvrdev
+git clone https://github.com/rvrdev/rvrdev.github.io.git
+cd rvrdev.github.io
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173/rvrdev/. The archive page is at http://localhost:5173/rvrdev/archive/.
+Open http://localhost:5173. The archive page is at http://localhost:5173/archive/.
 
 ### Scripts
 
@@ -108,9 +108,9 @@ projects: [
 
 ## Deployment
 
-Live at **https://rvrdev.github.io/rvrdev/**.
+Live at **https://rvrdev.github.io/**.
 
-Every push to `master` builds the site and publishes `dist/` to GitHub Pages through [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). The Vite `base` is `/rvrdev/` to match the Pages path, so link to files in `public/` with `import.meta.env.BASE_URL`, not a leading `/`.
+Every push to `master` builds the site and publishes `dist/` to GitHub Pages through [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Links to files in `public/` use `import.meta.env.BASE_URL`, so the site also works if it is ever served from a subpath (set `base` in `vite.config.ts`).
 
 ## Contact
 

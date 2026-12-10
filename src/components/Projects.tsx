@@ -5,7 +5,7 @@ import { Section } from './Section'
 import { SystemThumb } from './SystemThumb'
 
 export function Projects() {
-  const github = profile.contact.items.find((c) => c.label === 'GitHub')
+  const github = profile.contact.items.find((c) => c.href.includes('github.com'))
   return (
     <Section id="projects" title="Projects">
       <ol className="group/list m-0 list-none space-y-12 p-0">
@@ -15,7 +15,7 @@ export function Projects() {
             <li key={p.title}
               className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-4 pb-1 transition-opacity motion-reduce:transition-none sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6 lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
               <span aria-hidden="true"
-                className="absolute -inset-x-4 -inset-y-4 -z-10 rounded-md transition-colors motion-reduce:transition-none max-lg:hidden lg:-inset-x-6 lg:group-hover:bg-accent-50/70 lg:dark:group-hover:bg-white/[0.04]" />
+                className="absolute -inset-x-4 -inset-y-4 -z-10 rounded-md transition-colors motion-reduce:transition-none max-lg:hidden lg:-inset-x-6 lg:group-hover:bg-[#e1e4ea]/70 lg:dark:group-hover:bg-white/[0.04]" />
 
               <div className="order-2 sm:order-1 sm:pt-1">
                 {p.image ? (
@@ -78,7 +78,7 @@ export function Projects() {
         {github && (
           <a href={github.href}
             className="group inline-flex min-h-11 items-center gap-1.5 text-[16px] text-muted-foreground hover:text-accent-strong">
-            More on GitHub
+            More on Github
             <span aria-hidden="true" className="transition-transform motion-reduce:transition-none group-hover:translate-x-1">↗</span>
           </a>
         )}

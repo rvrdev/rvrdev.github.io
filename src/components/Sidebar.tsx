@@ -41,9 +41,9 @@ export function Sidebar() {
                     className="group flex min-h-11 items-center gap-4 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600">
                     <span aria-hidden="true"
                       className={`h-px transition-all duration-300 motion-reduce:transition-none ${
-                        on ? 'w-16 bg-foreground' : 'w-8 bg-muted-foreground group-hover:w-16 group-hover:bg-foreground'
+                        on ? 'w-16 bg-foreground' : 'w-8 bg-(--nav-idle-line,var(--color-muted-foreground)) group-hover:w-16 group-hover:bg-foreground'
                       }`} />
-                    <span className={`text-[16px] font-medium transition-colors ${on ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'}`}>
+                    <span className={`text-[16px] font-medium transition-colors ${on ? 'text-foreground' : 'text-(--nav-idle,var(--color-muted-foreground)) group-hover:text-foreground'}`}>
                       {s.label}
                     </span>
                   </a>

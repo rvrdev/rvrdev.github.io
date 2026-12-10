@@ -9,7 +9,7 @@ export function Entry({ when, title, subtitle, href, children }: { when: string;
   return (
     <li className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 pb-1 transition-opacity motion-reduce:transition-none sm:grid-cols-[8rem_minmax(0,1fr)] lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
       <span aria-hidden="true"
-        className="absolute -inset-x-4 -inset-y-4 -z-10 rounded-md transition-colors motion-reduce:transition-none max-lg:hidden lg:-inset-x-6 lg:group-hover:bg-accent-50 lg:dark:group-hover:bg-white/[0.04]" />
+        className="absolute -inset-x-4 -inset-y-4 -z-10 rounded-md transition-colors motion-reduce:transition-none max-lg:hidden lg:-inset-x-6 lg:group-hover:bg-[#e1e4ea]/70 lg:dark:group-hover:bg-white/[0.04]" />
       <p className="tnum mt-0.5 font-mono text-[14px] whitespace-nowrap text-muted-foreground">{when}</p>
       <div>
         <h3 className="text-[19px] leading-snug font-semibold">

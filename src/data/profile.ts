@@ -183,7 +183,7 @@ export const profile: Profile = {
     line: 'Have a project, a role or a question? Email is the fastest way to reach me. I reply within two working days.',
     items: [
       { label: 'Email', value: 'rayanreynaldo@bzync.com', href: 'mailto:rayanreynaldo@bzync.com' },
-      { label: 'GitHub', value: 'github.com/rvrdev', href: 'https://github.com/rvrdev' },
+      { label: 'Github', value: 'github.com/rvrdev', href: 'https://github.com/rvrdev' },
     ],
   },
 }

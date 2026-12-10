@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "@bzync/rui/tailwind.css";
 
+/* `dark:` follows the site's theme switch (RUI puts a .dark class on the page), not only the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 64px;
@@ -33,6 +36,12 @@ h1, h2, h3 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+
+/* Sidebar nav: links you are not on are dimmed in dark mode, so the active one stands out */
+.dark {
+  --nav-idle: #7f8696;
+  --nav-idle-line: #4a5061;
 }
 
 /* Theme change: let the circular reveal in ThemeControl do the animating */

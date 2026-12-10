@@ -102,7 +102,7 @@ export const profile: Profile = {
       year: '2026',
       role: 'Founder & developer',
       madeAt: 'Bzync',
-      stack: ['NextSQL', 'QEMU/KVM', 'S3', 'REST API', 'PayMongo API'],
+      stack: ['NextSQL', 'QEMU/KVM', 'S3', 'REST API', 'Paymongo Payment API'],
       summary:
         'A cloud platform for developers and small businesses: virtual servers, object storage, domain registration and business email, managed from one workspace.',
       highlights: [

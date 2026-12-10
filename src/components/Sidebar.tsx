@@ -21,12 +21,12 @@ export function Sidebar() {
         <a href="#top" aria-label="Back to top" className="mb-8 inline-block">
           <Logo className="h-10 w-auto" />
         </a>
-        <h1 className="text-[clamp(34px,4vw,44px)] leading-[1.1]">
+        <h1 className="text-[36px] leading-[40px] sm:text-[48px] sm:leading-[48px]">
           <a href="#top">{profile.name}</a>
         </h1>
-        <p className="mt-3 text-[20px] leading-snug font-medium tracking-[-0.01em]">{profile.role}</p>
-        <p className="mt-4 max-w-[32ch] text-[18px] leading-[1.6] text-muted-foreground">{profile.tagline}</p>
-        <p className="mt-6 flex items-center gap-2 text-[16px]">
+        <p className="mt-3 text-[18px] leading-7 font-medium tracking-[-0.025em] sm:text-[20px]">{profile.role}</p>
+        <p className="mt-4 max-w-xs text-[16px] leading-6 text-muted-foreground">{profile.tagline}</p>
+        <p className="mt-6 flex items-center gap-2 text-[14px]">
           <span aria-hidden="true" className="size-2 rounded-full bg-[#16a34a] shadow-[0_0_0_4px_rgb(22_163_74/0.18)]" />
           {profile.availability}
         </p>
@@ -41,9 +41,9 @@ export function Sidebar() {
                     className="group flex min-h-11 items-center gap-4 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600">
                     <span aria-hidden="true"
                       className={`h-px transition-all duration-300 motion-reduce:transition-none ${
-                        on ? 'w-16 bg-foreground' : 'w-8 bg-(--nav-idle-line,var(--color-muted-foreground)) group-hover:w-16 group-hover:bg-foreground'
+                        on ? 'w-16 bg-foreground' : 'w-8 bg-(--nav-idle-line) group-hover:w-16 group-hover:bg-foreground'
                       }`} />
-                    <span className={`text-[16px] font-medium transition-colors ${on ? 'text-foreground' : 'text-(--nav-idle,var(--color-muted-foreground)) group-hover:text-foreground'}`}>
+                    <span className={`text-[12px] leading-4 font-bold tracking-[0.1em] uppercase transition-colors ${on ? 'text-foreground' : 'text-(--nav-idle) group-hover:text-foreground'}`}>
                       {s.label}
                     </span>
                   </a>
@@ -54,10 +54,10 @@ export function Sidebar() {
         </nav>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px]">
+      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 text-[14px]">
         {profile.contact.items.map((c) => (
           <a key={c.label} href={c.href}
-            className="inline-flex min-h-11 items-center text-[16px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+            className="inline-flex min-h-11 items-center text-[14px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
             {c.label}
           </a>
         ))}

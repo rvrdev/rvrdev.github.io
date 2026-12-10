@@ -34,28 +34,28 @@ export function Projects() {
               </div>
 
               <div className="order-1 sm:order-2">
-                <h3 className="text-[19px] leading-snug font-semibold">
+                <h3 className="text-[16px] leading-snug font-medium tracking-normal">
                   {primary ? (
                     <a href={primary.href}
                       aria-label={`${p.title} (${primary.label}, opens link)`}
                       className="inline-flex items-baseline gap-1.5 group-hover:text-accent-strong focus-visible:text-accent-strong lg:after:absolute lg:after:-inset-x-6 lg:after:-inset-y-4 lg:after:rounded-md">
                       {p.title}
-                      <span aria-hidden="true" className="text-[15px] transition-transform motion-reduce:transition-none group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                      <span aria-hidden="true" className="text-[14px] transition-transform motion-reduce:transition-none group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
                     </a>
                   ) : (
                     p.title
                   )}
                 </h3>
-                <p className="mt-0.5 font-mono text-[14px] text-muted-foreground">
+                <p className="mt-1 font-mono text-[12px] leading-4 font-semibold tracking-wide text-muted-foreground uppercase">
                   <span className="tnum">{p.year}</span> · {p.role}
                 </p>
-                <p className="mt-3 text-[16px] leading-[1.7] text-muted-foreground">{p.summary}</p>
+                <p className="mt-2 text-[14px] leading-normal text-muted-foreground">{p.summary}</p>
                 <Highlights items={p.highlights} />
                 {more.length > 0 && (
                   <div className="relative z-10 mt-1 flex flex-wrap gap-x-5">
                     {more.map((l) => (
                       <Link key={l.label} href={l.href} variant="underline"
-                        className="inline-flex min-h-11 items-center text-[15px] font-medium">
+                        className="inline-flex min-h-11 items-center text-[14px] font-medium">
                         {l.label} ↗
                       </Link>
                     ))}

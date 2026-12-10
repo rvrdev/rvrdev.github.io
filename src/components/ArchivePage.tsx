@@ -63,7 +63,7 @@ export function ArchivePage() {
     },
     {
       key: 'madeAt', header: 'Made at', sortable: true,
-      cell: (r) => <span className="text-[15px] text-muted-foreground">{r.madeAt}</span>,
+      cell: (r) => <span className="text-[14px] text-muted-foreground">{r.madeAt}</span>,
     },
     { key: 'stack', header: 'Built with', cell: (r) => <TechTags items={r.stack} selected={tech} onToggle={toggleTech} /> },
     {
@@ -82,8 +82,8 @@ export function ArchivePage() {
               <span aria-hidden="true" className="transition-transform motion-reduce:transition-none group-hover:-translate-x-1">←</span>
               {profile.name}
             </a>
-            <h1 className="mt-2 text-[clamp(34px,4vw,44px)] leading-[1.1]">All projects</h1>
-            <p className="mt-2 max-w-[52ch] text-[16px] leading-relaxed text-muted-foreground">
+            <h1 className="mt-2 text-[36px] leading-[40px] sm:text-[48px] sm:leading-[48px]">All projects</h1>
+            <p className="mt-2 max-w-[52ch] text-[16px] leading-[26px] text-muted-foreground">
               {rows.length} projects from {Math.min(...years)} to {Math.max(...years)}: the featured case studies and the smaller
               tools, sites and experiments around them. Click any technology to filter by it.
             </p>
@@ -142,14 +142,14 @@ export function ArchivePage() {
 
           {/* Result summary: what you are looking at, and how to undo it */}
           <div className="mt-6 flex min-h-11 flex-wrap items-center gap-x-3 gap-y-2" aria-live="polite">
-            <p className="text-[15px] font-medium">
+            <p className="text-[14px] font-medium">
               {filtering ? `${data.length} of ${rows.length} projects` : `${rows.length} projects`}
             </p>
             {query.trim() && <Tag size="md" onRemove={() => setQuery('')}>“{query.trim()}”</Tag>}
             {featuredOnly && <Tag size="md" onRemove={() => setFeaturedOnly(false)}>Featured</Tag>}
             {tech.map((t) => <Tag key={t} size="md" onRemove={() => toggleTech(t)}>{t}</Tag>)}
             {filtering && (
-              <Button variant="link" size="sm" className="min-h-11 px-1 text-[15px]" onClick={clearAll}>Clear all</Button>
+              <Button variant="link" size="sm" className="min-h-11 px-1 text-[14px]" onClick={clearAll}>Clear all</Button>
             )}
           </div>
 

@@ -4,12 +4,12 @@ import { Section } from './Section'
 export function About() {
   return (
     <Section id="about" title="About">
-      <div className="space-y-5 text-[18px] leading-[1.75] text-muted-foreground">
+      <div className="space-y-4 text-[16px] leading-[26px] text-muted-foreground">
         {profile.bio.map((p) => (
           <p key={p.slice(0, 24)}>{p}</p>
         ))}
       </div>
-      <dl className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-6 text-[16px] leading-[1.6] sm:grid-cols-2">
+      <dl className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-6 text-[14px] leading-normal sm:grid-cols-2">
         {Object.entries(profile.skills).map(([group, items]) => (
           <div key={group}>
             <dt className="font-medium">{group}</dt>

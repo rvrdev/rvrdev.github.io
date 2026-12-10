@@ -20,11 +20,10 @@ body {
 h1 {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 h2, h3 {
   font-family: var(--font-sans);
-  letter-spacing: -0.012em;
 }
 h1, h2, h3 {
   text-wrap: balance;
@@ -38,7 +37,11 @@ h1, h2, h3 {
   html { scroll-behavior: auto; }
 }
 
-/* Sidebar nav: links you are not on are dimmed in dark mode, so the active one stands out */
+/* Sidebar nav: links you are not on are dimmed, so the active one stands out */
+:root {
+  --nav-idle: #6b7282;
+  --nav-idle-line: #b4bac6;
+}
 .dark {
   --nav-idle: #7f8696;
   --nav-idle-line: #4a5061;

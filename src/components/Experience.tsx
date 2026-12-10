@@ -8,7 +8,7 @@ export function Experience() {
       <ol className="group/list m-0 list-none space-y-12 p-0">
         {profile.experience.map((j) => (
           <Entry key={j.id} when={j.when} title={`${j.title} · ${j.org}`} subtitle={j.location} href={j.href}>
-            <p className="mt-2 text-[16px] leading-[1.7] text-muted-foreground">{j.summary}</p>
+            <p className="mt-2 text-[14px] leading-normal text-muted-foreground">{j.summary}</p>
             {j.highlights && j.highlights.length > 0 && (
               <Highlights items={j.highlights} />
             )}

@@ -8,7 +8,7 @@ export function Education() {
       <ol className="group/list m-0 list-none space-y-12 p-0">
         {profile.education.map((s) => (
           <Entry key={s.degree + s.school} when={s.when} title={s.degree} subtitle={s.school}>
-            <p className="mt-0.5 text-[15px] text-muted-foreground">{s.location}</p>
+            <p className="mt-0.5 text-[14px] text-muted-foreground">{s.location}</p>
           </Entry>
         ))}
       </ol>

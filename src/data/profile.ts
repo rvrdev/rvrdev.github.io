@@ -1,6 +1,5 @@
 /*
  * EDIT THIS FILE: every section of the portfolio is rendered from `profile`.
- * Apart from the name, everything below is sample content. Replace it with your own.
  */
 
 export interface Project {
@@ -82,18 +81,18 @@ export const profile: Profile = {
   name: 'Rayan Reynaldo',
   role: 'Full-stack developer',
   tagline:
-    'I build fast, accessible web applications and the APIs behind them, from database schema to the last pixel.',
+    'I build useful web and mobile applications.',
   location: 'Philippines',
   timeZone: 'Asia/Manila',
   availability: 'Open to freelance and full-time roles',
   focus: 'School systems, internal tools and APIs',
   bio: [
-    "I'm a developer who likes the unglamorous parts: clean data models, predictable deploys and interfaces that work on a cheap phone over a slow connection.",
-    'Most of my work is Laravel and React, backed by MySQL or PostgreSQL. I care about tests, readable code and leaving a codebase easier to change than I found it.',
+    "I'm a developer who builds websites and mobile apps. I like clean, simple code, and I want my apps to be fast, even on cheap phones and slow internet.",
+    'I use Laravel and React for websites, Flutter and React Native for mobile apps, and MySQL or PostgreSQL for databases. I write tests to make sure things work, and I keep my code easy to read so it is easy to fix and update later.',
   ],
   skills: {
-    Languages: ['PHP', 'TypeScript', 'JavaScript', 'SQL', 'Python'],
-    Frameworks: ['Laravel', 'React', 'Inertia.js', 'Next.js', 'Tailwind CSS'],
+    Languages: ['PHP', 'TypeScript', 'JavaScript', 'Dart', 'SQL', 'Python'],
+    Frameworks: ['Laravel', 'React', 'Inertia.js', 'Next.js', 'Flutter', 'React Native', 'Tailwind CSS'],
     'Data and infra': ['MySQL', 'PostgreSQL', 'Redis', 'Docker', 'Nginx', 'Linux'],
     Practice: ['PHPUnit / Pest', 'CI/CD', 'REST APIs', 'Accessibility', 'Code review'],
   },

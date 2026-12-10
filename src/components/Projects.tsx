@@ -1,6 +1,6 @@
 import { Link } from '@bzync/rui'
 import { profile } from '../data/profile'
-import { StackLine } from './Entry'
+import { Highlights, StackLine } from './Entry'
 import { Section } from './Section'
 import { SystemThumb } from './SystemThumb'
 
@@ -50,14 +50,7 @@ export function Projects() {
                   <span className="tnum">{p.year}</span> · {p.role}
                 </p>
                 <p className="mt-3 text-[16px] leading-[1.7] text-muted-foreground">{p.summary}</p>
-                <ul className="mt-3 list-none space-y-1.5 p-0 text-[15px] leading-[1.6]">
-                  {p.highlights.map((h) => (
-                    <li key={h} className="flex gap-2.5">
-                      <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent-600" />
-                      {h}
-                    </li>
-                  ))}
-                </ul>
+                <Highlights items={p.highlights} />
                 {more.length > 0 && (
                   <div className="relative z-10 mt-1 flex flex-wrap gap-x-5">
                     {more.map((l) => (

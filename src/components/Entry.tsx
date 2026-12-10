@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
  * On large screens the hovered row lifts onto a tinted panel and its siblings fade,
  * so the eye stays on one item at a time. The whole row is one link target when `href` is set.
  */
-export function Entry({ when, title, subtitle, href, children }: { when: string; title: string; subtitle?: string; href?: string; children: ReactNode }) {
+export function Entry({ when, title, subtitle, href, children }: { when: string; title: string; subtitle?: string | undefined; href?: string | undefined; children: ReactNode }) {
   return (
     <li className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 pb-1 transition-opacity motion-reduce:transition-none sm:grid-cols-[8rem_minmax(0,1fr)] lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
       <span aria-hidden="true"
@@ -36,6 +36,20 @@ export function StackLine({ items }: { items: string[] }) {
         <li key={item}
           className="rounded-full bg-accent-50 px-3 py-1 text-[13px] leading-5 font-medium text-accent-strong dark:bg-accent-400/10">
           {item}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Bullet list of results or features under a job or project. */
+export function Highlights({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-3 list-none space-y-1.5 p-0 text-[15px] leading-[1.6]">
+      {items.map((h) => (
+        <li key={h} className="flex gap-2.5">
+          <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent-600" />
+          {h}
         </li>
       ))}
     </ul>

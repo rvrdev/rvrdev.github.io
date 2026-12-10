@@ -2,59 +2,13 @@ import {
   Badge, Button, DataTable, EmptyState, SearchInput, Select, Switch, Tag, ToggleGroup, ToggleGroupItem,
   type ColumnDef, type DataTableSort,
 } from '@bzync/rui'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { profile } from '../data/profile'
+import { useMinWidth } from '../hooks'
 import { Shell } from '../Shell'
+import { LinkOut, TechTags } from './archive/cells'
+import { filterAndSort, rows, sortOptions, techCounts, TOP_TECH, type Row } from './archive/data'
 import { ThemeControl } from './ThemeControl'
-
-interface Row {
-  id: string
-  year: string
-  title: string
-  madeAt: string
-  stack: string[]
-  featured: boolean
-  link?: { label: string; href: string }
-}
-
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-
-/** Featured projects plus the smaller ones from `profile.archive`. */
-const rows: Row[] = [
-  ...profile.projects.map((p) => ({
-    id: slug(p.title), year: p.year, title: p.title, madeAt: p.madeAt, stack: p.stack, featured: true,
-    link: p.links[0] ? { label: p.links[0].label, href: p.links[0].href } : undefined,
-  })),
-  ...profile.archive.map((a) => ({ id: slug(a.title), ...a, featured: false })),
-]
-
-/** Every technology with its project count, most used first. */
-const techCounts = (() => {
-  const m = new Map<string, number>()
-  rows.forEach((r) => r.stack.forEach((s) => m.set(s, (m.get(s) ?? 0) + 1)))
-  return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-})()
-const TOP_TECH = 8
-
-const sortOptions = [
-  { value: 'year:desc', label: 'Newest first' },
-  { value: 'year:asc', label: 'Oldest first' },
-  { value: 'title:asc', label: 'Name, A to Z' },
-  { value: 'madeAt:asc', label: 'Workplace, A to Z' },
-]
-const sortValue = (r: Row, key: string) => (key === 'year' ? Number(r.year) : key === 'madeAt' ? r.madeAt : r.title)
-
-function useMinWidth(px: number) {
-  const q = `(min-width: ${px}px)`
-  const [ok, setOk] = useState(() => window.matchMedia(q).matches)
-  useEffect(() => {
-    const mq = window.matchMedia(q)
-    const on = () => setOk(mq.matches)
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [q])
-  return ok
-}
 
 export function ArchivePage() {
   const md = useMinWidth(768)
@@ -69,26 +23,12 @@ export function ArchivePage() {
   const clearAll = () => { setQuery(''); setTech([]); setFeaturedOnly(false) }
 
   // Filter and sort here (not inside the table) so the toolbar, the count and the year grouping all agree.
-  const data = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    const list = rows.filter((r) =>
-      (!featuredOnly || r.featured) &&
-      tech.every((t) => r.stack.includes(t)) &&
-      (!q || `${r.title} ${r.madeAt} ${r.stack.join(' ')} ${r.year}`.toLowerCase().includes(q)))
-    if (sort.key && sort.dir) {
-      const dir = sort.dir === 'asc' ? 1 : -1
-      list.sort((a, b) => {
-        const x = sortValue(a, sort.key!), y = sortValue(b, sort.key!)
-        return (x < y ? -1 : x > y ? 1 : 0) * dir || a.title.localeCompare(b.title)
-      })
-    }
-    return list
-  }, [query, tech, featuredOnly, sort])
+  const data = useMemo(() => filterAndSort({ query, tech, featuredOnly, sort }), [query, tech, featuredOnly, sort])
 
   // When sorted by year, show each year once: later rows of the same year get a quieter cell.
   const repeatYear = useMemo(() => {
     const s = new Set<string>()
-    if (sort.key === 'year') data.forEach((r, i) => { if (i > 0 && data[i - 1].year === r.year) s.add(r.id) })
+    if (sort.key === 'year') data.forEach((r, i) => { if (i > 0 && data[i - 1]?.year === r.year) s.add(r.id) })
     return s
   }, [data, sort.key])
 
@@ -97,32 +37,6 @@ export function ArchivePage() {
   const shownTech = allTech ? techCounts : techCounts.slice(0, TOP_TECH)
   // keep selected chips visible even when collapsed
   const extraSelected = allTech ? [] : techCounts.filter(([t]) => tech.includes(t) && !shownTech.some(([s]) => s === t))
-
-  const TechTags = ({ items }: { items: string[] }) => (
-    <ul aria-label="Technologies used" className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-      {items.map((t) => {
-        const on = tech.includes(t)
-        return (
-          <li key={t}>
-            <button type="button" onClick={() => toggleTech(t)} aria-pressed={on}
-              title={on ? `Remove ${t} filter` : `Show only ${t} projects`}
-              className={`relative cursor-pointer rounded-full px-2.5 py-0.5 text-[13px] leading-5 font-medium transition-colors after:absolute after:-inset-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 ${
-                on ? 'bg-accent-600 text-white' : 'bg-accent-50 text-accent-strong hover:bg-accent-100 dark:bg-accent-400/10 dark:hover:bg-accent-400/20'
-              }`}>
-              {t}
-            </button>
-          </li>
-        )
-      })}
-    </ul>
-  )
-
-  const LinkOut = ({ link }: { link: NonNullable<Row['link']> }) => (
-    <a href={link.href}
-      className="-my-2.5 inline-flex min-h-11 items-center gap-1 text-[15px] font-medium whitespace-nowrap text-foreground underline decoration-border underline-offset-4 hover:text-accent-strong hover:decoration-current">
-      {link.label} <span aria-hidden="true">↗</span>
-    </a>
-  )
 
   const columns: ColumnDef<Row>[] = [
     {
@@ -142,7 +56,7 @@ export function ArchivePage() {
             {r.featured && <Badge variant="info" size="sm">Featured</Badge>}
           </div>
           {!md && <p className="mt-0.5 text-[14px] text-muted-foreground">{r.madeAt}</p>}
-          {!lg && <div className="mt-2.5"><TechTags items={r.stack} /></div>}
+          {!lg && <div className="mt-2.5"><TechTags items={r.stack} selected={tech} onToggle={toggleTech} /></div>}
           {!md && r.link && <LinkOut link={r.link} />}
         </div>
       ),
@@ -151,7 +65,7 @@ export function ArchivePage() {
       key: 'madeAt', header: 'Made at', sortable: true,
       cell: (r) => <span className="text-[15px] text-muted-foreground">{r.madeAt}</span>,
     },
-    { key: 'stack', header: 'Built with', cell: (r) => <TechTags items={r.stack} /> },
+    { key: 'stack', header: 'Built with', cell: (r) => <TechTags items={r.stack} selected={tech} onToggle={toggleTech} /> },
     {
       key: 'link', header: 'Link', align: 'right',
       cell: (r) => (r.link ? <LinkOut link={r.link} /> : <span className="text-muted-foreground/60" aria-label="No link">—</span>),
@@ -196,7 +110,7 @@ export function ArchivePage() {
                   id="sort"
                   options={sortOptions}
                   value={sort.key && sort.dir ? `${sort.key}:${sort.dir}` : 'year:desc'}
-                  onChange={(v) => { const [key, dir] = v.split(':'); setSort({ key, dir: dir as 'asc' | 'desc' }) }}
+                  onChange={(v) => { const [key = 'year', dir] = v.split(':'); setSort({ key, dir: dir === 'asc' ? 'asc' : 'desc' }) }}
                   size="lg"
                   triggerClassName="min-w-[11.5rem]"
                 />

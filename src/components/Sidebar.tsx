@@ -3,7 +3,7 @@ import { ThemeControl } from './ThemeControl'
 import { Logo } from './Logo'
 import { useActiveSection, useLocalTime } from '../hooks'
 
-export const sections = [
+const sections = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },

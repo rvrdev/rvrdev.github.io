@@ -1,4 +1,7 @@
+import { motion } from 'framer-motion'
 import { profile } from '../data/profile'
+import { intro } from '../motion'
+import { CommandHint } from './CommandMenu'
 import { ThemeControl } from './ThemeControl'
 import { Logo } from './Logo'
 import { useActiveSection, useLocalTime } from '../hooks'
@@ -16,22 +19,22 @@ export function Sidebar() {
   const active = useActiveSection(ids)
   const time = useLocalTime(profile.timeZone)
   return (
-    <header className="pt-12 md:pt-20 lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[46%] lg:flex-col lg:justify-between lg:py-24">
-      <div>
-        <a href="#top" aria-label="Back to top" className="mb-8 inline-block">
+    <motion.header {...intro.parent} className="pt-12 md:pt-20 lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[46%] lg:flex-col lg:justify-between lg:py-24">
+      <motion.div variants={intro.parent.variants}>
+        <motion.a {...intro.child} href="#top" aria-label="Back to top" className="mb-8 inline-block">
           <Logo className="h-10 w-auto" />
-        </a>
-        <h1 className="text-[36px] leading-[40px] sm:text-[48px] sm:leading-[48px]">
+        </motion.a>
+        <motion.h1 {...intro.child} className="text-[36px] leading-[40px] sm:text-[48px] sm:leading-[48px]">
           <a href="#top">{profile.name}</a>
-        </h1>
-        <p className="mt-3 text-[18px] leading-7 font-medium tracking-[-0.025em] sm:text-[20px]">{profile.role}</p>
-        <p className="mt-4 max-w-xs text-[16px] leading-6 text-muted-foreground">{profile.tagline}</p>
-        <p className="mt-6 flex items-center gap-2 text-[14px]">
+        </motion.h1>
+        <motion.p {...intro.child} className="mt-3 text-[18px] leading-7 font-medium tracking-[-0.025em] sm:text-[20px]">{profile.role}</motion.p>
+        <motion.p {...intro.child} className="mt-4 max-w-xs text-[16px] leading-6 text-muted-foreground">{profile.tagline}</motion.p>
+        <motion.p {...intro.child} className="mt-6 flex items-center gap-2 text-[14px]">
           <span aria-hidden="true" className="size-2 rounded-full bg-[#16a34a] shadow-[0_0_0_4px_rgb(22_163_74/0.18)]" />
           {profile.availability}
-        </p>
+        </motion.p>
 
-        <nav aria-label="Sections" className="mt-14 max-lg:hidden!">
+        <motion.nav {...intro.child} aria-label="Sections" className="mt-14 max-lg:hidden!">
           <ul className="m-0 list-none p-0">
             {sections.map((s) => {
               const on = active === s.id
@@ -51,10 +54,11 @@ export function Sidebar() {
               )
             })}
           </ul>
-        </nav>
-      </div>
+        </motion.nav>
+        <motion.div {...intro.child}><CommandHint /></motion.div>
+      </motion.div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 text-[14px]">
+      <motion.div {...intro.child} className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 text-[14px]">
         {profile.contact.items.map((c) => (
           <a key={c.label} href={c.href}
             className="inline-flex min-h-11 items-center text-[14px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
@@ -69,7 +73,7 @@ export function Sidebar() {
           </time>{' '}
           in the {profile.location}
         </span>
-      </div>
-    </header>
+      </motion.div>
+    </motion.header>
   )
 }

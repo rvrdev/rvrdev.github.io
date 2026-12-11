@@ -1,6 +1,7 @@
 /*
  * EDIT THIS FILE: every section of the portfolio is rendered from `profile`.
  */
+import type { StackName } from './stack'
 
 export interface Project {
   title: string
@@ -66,7 +67,8 @@ export interface Profile {
   /** Optional: path or URL to your résumé PDF (put the file in /public). Leave empty to hide the link. */
   resumeUrl?: string
   bio: string[]
-  skills: Record<string, string[]>
+  /** Tech shown as one row of icons in About. Each name needs an icon in stack.ts. */
+  skills: StackName[]
   projects: Project[]
   experience: Job[]
   education: School[]
@@ -87,12 +89,11 @@ export const profile: Profile = {
     "I'm a developer who builds websites and mobile apps. I like clean, simple code, and I want my apps to be fast, even on cheap phones and slow internet.",
     'I use Laravel and React for websites, Flutter and React Native for mobile apps, and MySQL or PostgreSQL for databases. I write tests to make sure things work, and I keep my code easy to read so it is easy to fix and update later.',
   ],
-  skills: {
-    Languages: ['PHP', 'TypeScript', 'JavaScript', 'Dart', 'SQL', 'Python'],
-    Frameworks: ['Laravel', 'React', 'Inertia.js', 'Next.js', 'Flutter', 'React Native', 'Tailwind CSS'],
-    'Data and infra': ['MySQL', 'PostgreSQL', 'Redis', 'Docker', 'Nginx', 'Linux'],
-    Practice: ['PHPUnit / Pest', 'CI/CD', 'REST APIs', 'Accessibility', 'Code review'],
-  },
+  skills: [
+    'PHP', 'TypeScript', 'JavaScript', 'Dart', 'Python', 'Go',
+    'Laravel', 'React / React Native', 'Inertia.js', 'Next.js', 'Flutter', 'Tailwind CSS', 'Bootstrap',
+    'MySQL', 'PostgreSQL', 'Redis', 'Docker', 'Nginx', 'Linux', 'Git', 'VS Code',
+  ],
   projects: [
     {
       title: 'Bzync Cloud',
@@ -150,7 +151,7 @@ export const profile: Profile = {
       title: 'Programmer',
       org: 'Maryhill College, Inc.',
       location: 'Lucena City, Philippines',
-      summary: 'Build and maintain multiple school systems used by 3,000+ students.',
+      summary: 'Build and maintain multiple school systems used by 3,000+ students and 150+ employees.',
       highlights: [
         'Add new and custom modules to the existing systems, released through a staging-to-production CI/CD pipeline',
         'Redesigned the school website, moving it from WordPress to Next.js and SQLite',

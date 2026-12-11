@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { RevealLi } from './Reveal'
 
 /**
  * One row of a list (a job or a project): a date column and the content.
@@ -7,24 +8,26 @@ import type { ReactNode } from 'react'
  */
 export function Entry({ when, title, subtitle, href, children }: { when: string; title: string; subtitle?: string | undefined; href?: string | undefined; children: ReactNode }) {
   return (
-    <li className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 pb-1 transition-opacity motion-reduce:transition-none sm:grid-cols-[8rem_minmax(0,1fr)] lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
-      <HoverPanel />
-      <p className="tnum mt-1 font-mono text-[12px] leading-4 font-semibold tracking-wide whitespace-nowrap text-muted-foreground uppercase">{when}</p>
-      <div>
-        <h3 className="text-[16px] leading-snug font-medium tracking-normal">
-          {href ? (
-            <a href={href} className="inline-flex items-baseline gap-1.5 hover:text-accent-strong focus-visible:text-accent-strong lg:after:absolute lg:after:-inset-x-6 lg:after:-inset-y-4 lg:after:rounded-md">
-              {title}
-              <span aria-hidden="true" className="text-[14px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
-            </a>
-          ) : (
-            title
-          )}
-        </h3>
-        {subtitle && <p className="mt-0.5 text-[14px] text-muted-foreground">{subtitle}</p>}
-        {children}
+    <RevealLi>
+      <div className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 pb-1 transition-opacity motion-reduce:transition-none sm:grid-cols-[8rem_minmax(0,1fr)] lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
+        <HoverPanel />
+        <p className="tnum mt-1 font-mono text-[12px] leading-4 font-semibold tracking-wide whitespace-nowrap text-muted-foreground uppercase">{when}</p>
+        <div>
+          <h3 className="text-[16px] leading-snug font-medium tracking-normal">
+            {href ? (
+              <a href={href} className="inline-flex items-baseline gap-1.5 hover:text-accent-strong focus-visible:text-accent-strong lg:after:absolute lg:after:-inset-x-6 lg:after:-inset-y-4 lg:after:rounded-md">
+                {title}
+                <span aria-hidden="true" className="text-[14px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+              </a>
+            ) : (
+              title
+            )}
+          </h3>
+          {subtitle && <p className="mt-0.5 text-[14px] text-muted-foreground">{subtitle}</p>}
+          {children}
+        </div>
       </div>
-    </li>
+    </RevealLi>
   )
 }
 

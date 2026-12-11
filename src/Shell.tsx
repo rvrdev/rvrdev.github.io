@@ -1,4 +1,5 @@
 import { ThemeProvider } from '@bzync/rui'
+import { MotionConfig } from 'framer-motion'
 import type { ReactNode } from 'react'
 
 /** Cobalt accent: the page's single colour. Drives --color-primary, links, highlights and focus rings. */
@@ -41,7 +42,8 @@ export function Shell({ children }: { children: ReactNode }) {
         className="sr-only z-(--z-tooltip) bg-accent-700 px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Skip to content
       </a>
-      {children}
+      {/* "user": with reduce-motion on, animations skip movement and only fade */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeProvider>
   )
 }

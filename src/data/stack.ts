@@ -1,5 +1,5 @@
 import {
-  siBootstrap, siDart, siDocker, siFlutter, siGit, siGo, siInertia, siJavascript, siLaravel, siLinux, siMysql, siNextdotjs,
+  siBootstrap, siCss, siDart, siDocker, siFlutter, siGit, siGo, siHtml5, siInertia, siJavascript, siLaravel, siLinux, siMysql, siNextdotjs,
   siNginx, siPhp, siPostgresql, siPython, siReact, siRedis, siTailwindcss, siTypescript,
 } from 'simple-icons'
 
@@ -26,6 +26,8 @@ export const stackIcons = {
   Dart: siDart,
   Python: siPython,
   Go: siGo,
+  HTML: siHtml5,
+  CSS: siCss,
   Laravel: siLaravel,
   'React / React Native': siReact,
   'Inertia.js': siInertia,

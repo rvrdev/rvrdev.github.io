@@ -90,7 +90,7 @@ export const profile: Profile = {
     'I use Laravel and React for websites, Flutter and React Native for mobile apps, and MySQL or PostgreSQL for databases. I write tests to make sure things work, and I keep my code easy to read so it is easy to fix and update later.',
   ],
   skills: [
-    'PHP', 'TypeScript', 'JavaScript', 'Dart', 'Python', 'Go',
+    'PHP', 'TypeScript', 'JavaScript', 'Dart', 'Python', 'Go', 'HTML', 'CSS',
     'Laravel', 'React / React Native', 'Inertia.js', 'Next.js', 'Flutter', 'Tailwind CSS', 'Bootstrap',
     'MySQL', 'PostgreSQL', 'Redis', 'Docker', 'Nginx', 'Linux', 'Git', 'VS Code',
   ],

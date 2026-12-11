@@ -15,7 +15,7 @@ export function Colophon() {
       )}
       <p>
         Built with React, Vite and{' '}
-        <a href="https://www.npmjs.com/package/@bzync/rui" className={link}>@bzync/rui</a>.
+        <a href="https://rui.bzync.com" className={link}>@bzync/rui</a>.
       </p>
     </footer>
   )

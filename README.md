@@ -7,7 +7,7 @@
 
 # Rayan Reynaldo
 
-Personal portfolio. A single-page résumé with a project archive, built with React, TypeScript and [@bzync/rui](https://www.npmjs.com/package/@bzync/rui).
+Personal portfolio. A single-page résumé with a project archive, built with React, TypeScript and [@bzync/rui](https://rui.bzync.com).
 
 ![React](https://img.shields.io/badge/React-19-181b22?style=flat-square&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-181b22?style=flat-square&logo=typescript&logoColor=white)
@@ -34,7 +34,7 @@ A two-column portfolio: the name, role, nav and contact stay pinned on the left 
 
 | Layer      | Tools                                                    |
 | ---------- | -------------------------------------------------------- |
-| UI         | React 19, [@bzync/rui](https://www.npmjs.com/package/@bzync/rui)               |
+| UI         | React 19, [@bzync/rui](https://rui.bzync.com)               |
 | Styling    | Tailwind CSS 4, Inter (self-hosted), system monospace    |
 | Language   | TypeScript 7                                             |
 | Build      | Vite 8 (multi-page build)                                |

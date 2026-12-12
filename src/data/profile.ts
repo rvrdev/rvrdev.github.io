@@ -153,7 +153,7 @@ export const profile: Profile = {
       location: 'Lucena City, Philippines',
       summary: 'Build and maintain multiple school systems used by 3,000+ students and 150+ employees.',
       highlights: [
-        'Add new and custom modules to the existing systems, released through a staging-to-production CI/CD pipeline',
+        'Maintain existing modules and add new custom ones to the school systems, released through a staging-to-production CI/CD pipeline',
         'Redesigned the school website, moving it from WordPress to Next.js and SQLite',
         'Cut a process that took about 5 minutes down to 0.5–1 second',
         'Migrated the systems from a GoDaddy cPanel VPS (AlmaLinux) to a Bzync cloud VPS (Ubuntu), set up and secured from scratch',

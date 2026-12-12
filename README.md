@@ -118,4 +118,4 @@ Every push to `master` builds the site and publishes `dist/` to GitHub Pages thr
 
 **Rayan Reynaldo** · Programmer at Maryhill College, Inc. · Founder of [Bzync cloud](https://bzync.cloud)
 
-[rayanreynaldo@bzync.com](mailto:rayanreynaldo@bzync.com) · [github.com/rvrdev](https://github.com/rvrdev)
+[rayanreynaldo@bzync.com](mailto:rayanreynaldo@bzync.com) · [github.com/rvrdev](https://github.com/rvrdev) · [facebook.com/codewithrayan](https://www.facebook.com/codewithrayan)

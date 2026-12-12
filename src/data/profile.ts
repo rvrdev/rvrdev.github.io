@@ -182,6 +182,7 @@ export const profile: Profile = {
     items: [
       { label: 'Email', href: 'mailto:rayanreynaldo@bzync.com' },
       { label: 'Github', href: 'https://github.com/rvrdev' },
+      { label: 'Facebook', href: 'https://www.facebook.com/codewithrayan' },
     ],
   },
 }

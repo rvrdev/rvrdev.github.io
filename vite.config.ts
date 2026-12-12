@@ -35,4 +35,18 @@ function staticRoutes(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), staticRoutes()],
+  build: {
+    rolldownOptions: {
+      output: {
+        // Vendors in their own files: they stay cached across deploys and keep the app chunk small.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/, priority: 30 },
+            { name: 'motion', test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/, priority: 20 },
+            { name: 'rui', test: /node_modules[\\/]@bzync[\\/]rui[\\/]/, priority: 10 },
+          ],
+        },
+      },
+    },
+  },
 })

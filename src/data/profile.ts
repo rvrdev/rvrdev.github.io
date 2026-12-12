@@ -91,7 +91,7 @@ export const profile: Profile = {
   ],
   skills: [
     'PHP', 'TypeScript', 'JavaScript', 'Dart', 'Python', 'Go', 'HTML', 'CSS',
-    'Laravel', 'React / React Native', 'Inertia.js', 'Next.js', 'Flutter', 'Tailwind CSS', 'Bootstrap',
+    'Laravel', 'FastAPI', 'React / React Native', 'Inertia.js', 'Next.js', 'Flutter', 'Tailwind CSS', 'Bootstrap',
     'MySQL', 'PostgreSQL', 'Redis', 'Docker', 'Nginx', 'Linux', 'Git', 'VS Code',
   ],
   projects: [

@@ -60,3 +60,12 @@ export function useMinWidth(px: number) {
   }, [q])
   return ok
 }
+
+/** Sets the tab title while the calling page is shown, and puts the previous one back after. */
+export function usePageTitle(title: string) {
+  useEffect(() => {
+    const prev = document.title
+    document.title = title
+    return () => { document.title = prev }
+  }, [title])
+}

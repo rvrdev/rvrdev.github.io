@@ -24,7 +24,7 @@ Personal portfolio. A single-page résumé with a project archive, built with Re
 A two-column portfolio: the name, role, nav and contact stay pinned on the left while About, Experience, Projects and Education scroll on the right, ending with a short contact line. Every section is rendered from one data file, so updating the site means editing [`src/data/profile.ts`](src/data/profile.ts), not the components.
 
 - **One source of content.** Profile, skills, projects, jobs, schools and contact links are typed objects in `profile.ts`.
-- **Two pages, static output.** `/` is the portfolio, `/archive/` lists every project in a table. No server rewrites needed.
+- **Client-side routing, static output.** react-router-dom serves `/` (the portfolio) and `/archive/` (every project in a table, loaded on demand). The build writes `archive/index.html` with the archive's own title and share tags, plus a `404.html` fallback, so GitHub Pages needs no rewrites.
 - **Light and dark themes.** Uses the RUI theme switch. The new theme spreads out from the switch as a circle (View Transitions API) and switches instantly when the browser lacks support or the visitor prefers reduced motion. The tab icon follows the chosen theme.
 - **Project figures.** A project shows its screenshot, or a drawn system outline (`layers`) if it has none.
 - **Live local time.** The sidebar clock shows Asia/Manila time to the second and never drifts.
@@ -37,7 +37,7 @@ A two-column portfolio: the name, role, nav and contact stay pinned on the left 
 | UI         | React 19, [@bzync/rui](https://rui.bzync.com)               |
 | Styling    | Tailwind CSS 4, Inter (self-hosted), system monospace    |
 | Language   | TypeScript 7                                             |
-| Build      | Vite 8 (multi-page build)                                |
+| Build      | Vite 8, react-router-dom 7                               |
 | Lint       | Oxlint                                                   |
 
 ## Getting started
@@ -66,8 +66,7 @@ Open http://localhost:5173. The archive page is at http://localhost:5173/archive
 
 ```text
 .
-├── index.html              # Portfolio entry (/)
-├── archive/index.html      # Archive entry (/archive/)
+├── index.html              # App entry (copied to archive/ and 404.html at build)
 ├── design/                 # Source artwork (not deployed)
 ├── public/
 │   ├── favicon*.svg        # RR mark, light and dark
@@ -75,10 +74,11 @@ Open http://localhost:5173. The archive page is at http://localhost:5173/archive
 │   └── projects/           # Project screenshots (16:10, .webp)
 └── src/
     ├── data/profile.ts     # All site content: edit this
+    ├── main.tsx            # Router: / and /archive
+    ├── Root.tsx            # Layout shared by every route
     ├── Shell.tsx           # Theme provider, palette, skip link
     ├── App.tsx             # Portfolio page layout
-    ├── archive.tsx         # Archive page entry
-    ├── hooks.ts            # useLocalTime, useActiveSection
+    ├── hooks.ts            # useLocalTime, useActiveSection, usePageTitle
     └── components/         # Sidebar, About, Experience, Projects, Education, …
 ```
 
@@ -89,7 +89,7 @@ Everything on the page comes from the `profile` object in [`src/data/profile.ts`
 ```ts
 projects: [
   {
-    title: 'Bzync Cloud',
+    title: 'Bzync cloud',
     year: '2026',
     role: 'Founder & developer',
     madeAt: 'Bzync',
@@ -116,6 +116,6 @@ Every push to `master` builds the site and publishes `dist/` to GitHub Pages thr
 
 ## Contact
 
-**Rayan Reynaldo** · Programmer at Maryhill College, Inc. · Founder of [Bzync Cloud](https://bzync.cloud)
+**Rayan Reynaldo** · Programmer at Maryhill College, Inc. · Founder of [Bzync cloud](https://bzync.cloud)
 
 [rayanreynaldo@bzync.com](mailto:rayanreynaldo@bzync.com) · [github.com/rvrdev](https://github.com/rvrdev)

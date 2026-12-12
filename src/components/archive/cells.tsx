@@ -33,3 +33,14 @@ export function LinkOut({ link }: { link: NonNullable<Row['link']> }) {
     </a>
   )
 }
+
+/** The text with each match of the search query marked, so it is clear why a row matched. */
+export function Highlight({ text, query }: { text: string; query: string }) {
+  const q = query.trim()
+  if (!q) return text
+  const parts = text.split(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'))
+  return parts.map((p, i) =>
+    i % 2 === 1
+      ? <mark key={i} className="rounded-[3px] bg-accent-100 px-0.5 text-inherit dark:bg-accent-400/25">{p}</mark>
+      : p)
+}

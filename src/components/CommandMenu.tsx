@@ -1,4 +1,5 @@
 import { CommandPalette, useCommand, useTheme, type CommandItem } from '@bzync/rui'
+import { useNavigate } from 'react-router-dom'
 import { profile } from '../data/profile'
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent)
@@ -16,6 +17,7 @@ const open = (href: string) => window.open(href, '_blank', 'noopener')
 /** ⌘K / Ctrl+K palette: jump to a section, open a project, switch theme, copy the email address. */
 export function CommandMenu() {
   const { resolvedTheme, setTheme } = useTheme()
+  const navigate = useNavigate()
   const email = profile.contact.items.find((c) => c.href.startsWith('mailto:'))
   const links = profile.contact.items.filter((c) => !c.href.startsWith('mailto:'))
 
@@ -25,7 +27,7 @@ export function CommandMenu() {
       onSelect: () => { location.hash = s.id },
     })),
     ...(profile.archive.length > 0
-      ? [{ id: 'go-archive', group: 'Go to', label: 'Project archive', onSelect: () => { location.href = `${import.meta.env.BASE_URL}archive/` } }]
+      ? [{ id: 'go-archive', group: 'Go to', label: 'Project archive', onSelect: () => { void navigate('/archive') } }]
       : []),
     ...profile.projects.flatMap((p) => {
       const first = p.links[0]

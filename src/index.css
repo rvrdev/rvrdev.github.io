@@ -62,43 +62,33 @@ h1, h2, h3 {
   inset: -8px -4px;
 }
 
-/* Archive table: an open, editorial table instead of a boxed data grid */
-.archive-table > div:has(> div > table) {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  overflow: visible;
-}
-.archive-table table thead {
+/* Archive table (ArchiveTable.tsx): open and ruled, one <tbody> per project so a row and its details read as one */
+.archive-table thead {
   background: transparent;
   border-bottom: 1px solid var(--color-foreground);
 }
-.archive-table table thead th {
+.archive-table thead th {
   font-size: 13px;
   font-weight: 500;
   color: var(--color-muted-foreground);
   padding: 12px 16px 10px;
 }
-.archive-table table thead th:first-child,
-.archive-table table tbody td:first-child { padding-left: 4px; }
-.archive-table table thead th:last-child,
-.archive-table table tbody td:last-child { padding-right: 4px; }
-.archive-table table thead th button {
-  min-height: 32px;
-  padding-inline: 4px;
-  margin-inline: -4px;
-}
-.archive-table table tbody td {
+.archive-table th:first-child,
+.archive-table td:first-child { padding-left: 4px; }
+.archive-table th:last-child,
+.archive-table td:last-child { padding-right: 4px; }
+.archive-table thead th button { min-height: 32px; }
+.archive-table tbody > tr:first-child > td {
   padding-top: 18px;
   padding-bottom: 18px;
-  vertical-align: top;
 }
 /* Years: a group starts with a full rule; rows within a year get a lighter one */
-.archive-table table tbody tr { border: 0; }
-.archive-table table tbody tr.is-group-start td { border-top: 1px solid var(--color-border); }
-.archive-table table tbody tr.is-repeat td { border-top: 1px dashed var(--color-border); }
-.archive-table table tbody tr.is-repeat td:first-child { border-top-color: transparent; }
-.archive-table table tbody tr:hover { background: color-mix(in srgb, var(--color-accent-500) 5%, transparent); }
+.archive-table tbody.is-group-start > tr:first-child > td { border-top: 1px solid var(--color-border); }
+.archive-table tbody.is-repeat > tr:first-child > td { border-top: 1px dashed var(--color-border); }
+.archive-table tbody.is-repeat > tr:first-child > td:first-child { border-top-color: transparent; }
+.archive-table tbody { transition: background-color 120ms; }
+.archive-table tbody:hover,
+.archive-table tbody.is-open { background: color-mix(in srgb, var(--color-accent-500) 4%, transparent); }
 
 /* Pointer spotlight (Ambient.tsx): a faint cobalt wash centred on the cursor */
 .spotlight {

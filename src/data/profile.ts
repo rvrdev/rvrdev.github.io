@@ -96,7 +96,7 @@ export const profile: Profile = {
   ],
   projects: [
     {
-      title: 'Bzync Cloud',
+      title: 'Bzync cloud',
       year: '2026',
       role: 'Founder & developer',
       madeAt: 'Bzync',
@@ -156,7 +156,7 @@ export const profile: Profile = {
         'Add new and custom modules to the existing systems, released through a staging-to-production CI/CD pipeline',
         'Redesigned the school website, moving it from WordPress to Next.js and SQLite',
         'Cut a process that took about 5 minutes down to 0.5–1 second',
-        'Migrated the systems from a GoDaddy cPanel VPS (AlmaLinux) to a Bzync Cloud VPS (Ubuntu), set up and secured from scratch',
+        'Migrated the systems from a GoDaddy cPanel VPS (AlmaLinux) to a Bzync cloud VPS (Ubuntu), set up and secured from scratch',
         "Merging the school's 4 separate systems into one unified system (in progress)",
       ],
       stack: ['Laravel', 'PHP', 'MySQL', 'MariaDB', 'Next.js', 'SQLite', 'Ubuntu'],

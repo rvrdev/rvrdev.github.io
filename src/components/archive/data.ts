@@ -1,5 +1,5 @@
 import type { DataTableSort } from '@bzync/rui'
-import { profile } from '../../data/profile'
+import { profile, type Project } from '../../data/profile'
 
 /** One row of the archive table: a featured project or a smaller one. */
 export interface Row {
@@ -9,6 +9,11 @@ export interface Row {
   madeAt: string
   stack: string[]
   featured: boolean
+  /** Featured projects only: the role and one-line summary from the home page. */
+  role?: string
+  summary?: string
+  /** The full project, for the expanded row: highlights, every link, system outline, screenshot. */
+  project?: Project
   link?: { label: string; href: string }
 }
 
@@ -17,7 +22,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 /** Featured projects plus the smaller ones from `profile.archive`. */
 export const rows: Row[] = [
   ...profile.projects.map((p) => ({
-    id: slug(p.title), year: p.year, title: p.title, madeAt: p.madeAt, stack: p.stack, featured: true,
+    id: slug(p.title), year: p.year, title: p.title, madeAt: p.madeAt, stack: p.stack, featured: true, role: p.role, summary: p.summary, project: p,
     ...(p.links[0] && { link: { label: p.links[0].label, href: p.links[0].href } }),
   })),
   ...profile.archive.map((a) => ({ id: slug(a.title), ...a, featured: false })),
@@ -47,7 +52,7 @@ export function filterAndSort({ query, tech, featuredOnly, sort }: {
   const list = rows.filter((r) =>
     (!featuredOnly || r.featured) &&
     tech.every((t) => r.stack.includes(t)) &&
-    (!q || `${r.title} ${r.madeAt} ${r.stack.join(' ')} ${r.year}`.toLowerCase().includes(q)))
+    (!q || `${r.title} ${r.madeAt} ${r.stack.join(' ')} ${r.year} ${r.role ?? ''} ${r.summary ?? ''}`.toLowerCase().includes(q)))
   const { key, dir } = sort
   if (key && dir) {
     const sign = dir === 'asc' ? 1 : -1

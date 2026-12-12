@@ -1,4 +1,5 @@
 import { Link } from '@bzync/rui'
+import { Link as RouterLink } from 'react-router-dom'
 import { profile } from '../data/profile'
 import { Highlights, HoverPanel, StackLine } from './Entry'
 import { Reveal, RevealLi } from './Reveal'
@@ -70,11 +71,11 @@ export function Projects() {
       </ol>
       <Reveal className="mt-12 flex flex-wrap gap-x-8 gap-y-1">
         {profile.archive.length > 0 && (
-          <a href={`${import.meta.env.BASE_URL}archive/`}
+          <RouterLink to="/archive"
             className="group inline-flex min-h-11 items-center gap-1.5 text-[16px] font-semibold hover:text-accent-strong">
             View full project archive
             <span aria-hidden="true" className="transition-transform motion-reduce:transition-none group-hover:translate-x-1">→</span>
-          </a>
+          </RouterLink>
         )}
         {github && (
           <a href={github.href}

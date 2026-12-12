@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import { profile } from '../data/profile'
 import { intro } from '../motion'
-import { CommandHint } from './CommandMenu'
 import { ThemeControl } from './ThemeControl'
 import { Logo } from './Logo'
 import { useActiveSection, useLocalTime } from '../hooks'
@@ -55,7 +54,6 @@ export function Sidebar() {
             })}
           </ul>
         </motion.nav>
-        <motion.div {...intro.child}><CommandHint /></motion.div>
       </motion.div>
 
       <motion.div {...intro.child} className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 text-[14px]">
